@@ -1,0 +1,19 @@
+services:
+  incident-copilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: devops-ai-incident-copilot
+    env_file:
+      - .env
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./runbooks:/app/runbooks:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3

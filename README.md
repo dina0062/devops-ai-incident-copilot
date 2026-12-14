@@ -19,28 +19,6 @@ Modern on-call teams lose critical minutes during incidents manually cross-refer
 2. **Deterministic Fallback & Guardrails:** Enforces regex and confidence-based policy checks (`enforce_safety_guardrails`) so destructive commands (`terraform destroy`, `kubectl delete`, `--force`) or low-confidence diagnoses (`< 0.75`) always require human approval.
 3. **Production-Ready Engineering:** Built with typed Pydantic schemas, FastAPI health probes, unit-tested safety policies, and automated GitHub Actions CI.
 
----
-
-## System Architecture
-
-```mermaid
-flowchart LR
-    A[Alertmanager / CloudWatch / Grafana] -->|POST /webhooks/alert| B[FastAPI Webhook Receiver]
-    B --> C[Runbook & Context Loader]
-    C -->|Matched Runbook + Logs| D[Triage Engine\nLLM / Heuristic Fallback]
-    D --> E{Deterministic Safety Guardrails}
-    E -->|Destructive Pattern or Confidence < 0.75| F[Force requires_human_approval = true\nEscalate to On-Call Engineer]
-    E -->|Low Risk & High Confidence| G[Structured Diagnostic Summary\n& Safe Inspection Command]
-
-
-
----
-# DevOps AI Incident Copilot
-
-An incident triage and remediation assistant built with **Python 3.11**, **FastAPI**, and **Pydantic** for DevOps and SRE workflows. It ingests alert webhooks (both generic payloads and **Prometheus Alertmanager** payloads), correlates incident context with runbooks and live Prometheus metrics, applies deterministic safety guardrails, and optionally opens GitHub Pull Requests for remediation proposals—with automatic fallback to heuristic triage when LLM inference is unavailable or disabled.
-
----
-
 ## Key Features
 
 - **Webhook Ingestion (`/webhooks/alert` & `/webhooks/alertmanager`)**: Normalizes direct alert events and multi-alert Alertmanager payloads into a unified `AlertEvent` model.
@@ -133,3 +111,18 @@ curl -X POST http://localhost:8000/webhooks/alertmanager \
 Running Tests & Linter
 ruff check src tests
 pytest -v
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    A[Alertmanager / CloudWatch / Grafana] -->|POST /webhooks/alert| B[FastAPI Webhook Receiver]
+    B --> C[Runbook & Context Loader]
+    C -->|Matched Runbook + Logs| D[Triage Engine\nLLM / Heuristic Fallback]
+    D --> E{Deterministic Safety Guardrails}
+    E -->|Destructive Pattern or Confidence < 0.75| F[Force requires_human_approval = true\nEscalate to On-Call Engineer]
+    E -->|Low Risk & High Confidence| G[Structured Diagnostic Summary\n& Safe Inspection Command]
+
+

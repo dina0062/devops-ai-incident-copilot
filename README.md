@@ -10,6 +10,20 @@ An event-driven **DevOps AI** triage service that ingests observability alerts (
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    A[Alertmanager / CloudWatch / Grafana] -->|POST /webhooks/alert| B[FastAPI Webhook Receiver]
+    B --> C[Runbook & Context Loader]
+    C -->|Matched Runbook + Logs| D[Triage Engine\nLLM / Heuristic Fallback]
+    D --> E{Deterministic Safety Guardrails}
+    E -->|Destructive Pattern or Confidence < 0.75| F[Force requires_human_approval = true\nEscalate to On-Call Engineer]
+    E -->|Low Risk & High Confidence| G[Structured Diagnostic Summary\n& Safe Inspection Command]
+
+
+---
+
 ## Why This Project Exists
 
 Modern on-call teams lose critical minutes during incidents manually cross-referencing alert payloads, deployment SHAs, and scattered runbooks. Pure LLM agents, however, introduce unacceptable operational risks—such as hallucinated commands or unapproved destructive actions in production.
@@ -115,15 +129,5 @@ pytest -v
 
 ---
 
-## System Architecture
-
-```mermaid
-flowchart LR
-    A[Alertmanager / CloudWatch / Grafana] -->|POST /webhooks/alert| B[FastAPI Webhook Receiver]
-    B --> C[Runbook & Context Loader]
-    C -->|Matched Runbook + Logs| D[Triage Engine\nLLM / Heuristic Fallback]
-    D --> E{Deterministic Safety Guardrails}
-    E -->|Destructive Pattern or Confidence < 0.75| F[Force requires_human_approval = true\nEscalate to On-Call Engineer]
-    E -->|Low Risk & High Confidence| G[Structured Diagnostic Summary\n& Safe Inspection Command]
 
 

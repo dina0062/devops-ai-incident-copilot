@@ -119,7 +119,7 @@ curl -X POST http://localhost:8000/webhooks/alert \
   }'
 ```
 
-![Direct Alert Response](docs/alert-oomkilled-response.png)
+![Direct Alert Response](docs/alert.png)
 
 ### Prometheus Alertmanager Webhook (`/webhooks/alertmanager`)
 
@@ -148,7 +148,7 @@ curl -X POST http://localhost:8000/webhooks/alertmanager \
   }'
 ```
 
-![Alertmanager Response](docs/alertmanager-5xx-response.png)
+![Alertmanager Response](docs/alertmanager.png)
 
 ---
 

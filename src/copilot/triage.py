@@ -20,6 +20,7 @@ def build_triage_prompt(alert: AlertEvent, runbook_name: str | None, runbook_tex
         f"Service: {alert.service}\n"
         f"Recent Deploy SHA: {alert.recent_deploy_sha or 'unknown'}\n"
         f"Summary: {alert.summary}\n"
+        f"Live Prometheus Metrics:\n{alert.metrics_summary or '(none provided)'}\n\n"
         f"Log Excerpt:\n{alert.log_excerpt or '(none provided)'}\n\n"
         f"Runbook ({runbook_name or 'none'}):\n{runbook_text}\n"
     )

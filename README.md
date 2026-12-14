@@ -58,6 +58,7 @@ devops-ai-incident-copilot/
 ├── docker-compose.yml
 ├── pyproject.toml
 └── README.md
+---
 
 1. Run Locally with Uvicorn
 python -m venv .venv

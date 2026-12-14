@@ -59,8 +59,8 @@ devops-ai-incident-copilot/
 ├── pyproject.toml
 └── README.md
 ---
-
-1. Run Locally with Uvicorn
+```text
+##1. Run Locally with Uvicorn
 python -m venv .venv
 source .venv/bin/activate  # On Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -68,7 +68,7 @@ uvicorn copilot.webhook:app --reload --port 8000
 
 Open Swagger UI at http://localhost:8000/docs or verify health at http://localhost:8000/healthz.
 
-2. Run with Docker / Docker Compose
+##2. Run with Docker / Docker Compose
 docker compose up --build -d
 
 Testing & Live Demo

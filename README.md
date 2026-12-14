@@ -33,6 +33,8 @@ flowchart LR
     E -->|Low Risk & High Confidence| G[Structured Diagnostic Summary\n& Safe Inspection Command]
 
 
+
+---
 # DevOps AI Incident Copilot
 
 An incident triage and remediation assistant built with **Python 3.11**, **FastAPI**, and **Pydantic** for DevOps and SRE workflows. It ingests alert webhooks (both generic payloads and **Prometheus Alertmanager** payloads), correlates incident context with runbooks and live Prometheus metrics, applies deterministic safety guardrails, and optionally opens GitHub Pull Requests for remediation proposals—with automatic fallback to heuristic triage when LLM inference is unavailable or disabled.

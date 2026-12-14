@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     prometheus_enabled: bool = Field(default=False)
     prometheus_timeout_seconds: float = Field(default=5.0, gt=0.0)
 
+    # GitHub PR settings
+    github_pr_enabled: bool = Field(default=False)
+    github_token: str = Field(default="")
+    github_repository: str = Field(default="")  # format: owner/repo
+    github_base_branch: str = Field(default="main")
+    github_timeout_seconds: float = Field(default=10.0, gt=0.0)
+
 
 def get_settings() -> Settings:
     return Settings()

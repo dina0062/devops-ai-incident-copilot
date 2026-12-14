@@ -4,11 +4,15 @@ from copilot.models import AlertEvent, RiskLevel, TriageRecommendation
 
 
 def load_runbook_snippet(runbooks_dir: Path, alert_name: str) -> tuple[str | None, str]:
-    slug = alert_name.lower().replace("_", "-").replace(" ", "-")
+    normalized = alert_name.lower().replace("_", "-")
+    tokens = [t for t in normalized.replace("kubepod", "crashloop-").split("-") if len(t) > 3]
+
     for md_file in sorted(runbooks_dir.glob("*.md")):
-        if md_file.stem in slug or slug in md_file.stem:
+        stem = md_file.stem.lower()
+        if stem in normalized or normalized in stem or any(tok in stem for tok in tokens):
             content = md_file.read_text(encoding="utf-8")[:1200]
             return md_file.name, content
+
     return None, "No matching runbook found. Gather logs, recent changes, and metrics first."
 
 
